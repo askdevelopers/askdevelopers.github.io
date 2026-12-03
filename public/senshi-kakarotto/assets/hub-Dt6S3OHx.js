@@ -1,0 +1,1 @@
+import"./site-Cc9_XRKH.js";document.querySelectorAll(`.timeline .seg`).forEach(e=>{e.style.flexGrow=e.dataset.grow??`1`});
