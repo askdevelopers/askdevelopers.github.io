@@ -1,3 +1,5 @@
 # Layerwyn form pages: the Web3Forms access key (data-key) is public by design; it can only send mail to our own inbox (owner decision 2026-12-02).
 public/layerwyn/check/index.html:generic-api-key:1
 public/layerwyn/contact/index.html:generic-api-key:1
+# Sumit's portfolio (/sumit/): the same public Web3Forms access key in the contact form bundle (owner decision 2026-12-02).
+public/sumit/_next/static/chunks/951-24a42827363c1a5e.js:generic-api-key:1
