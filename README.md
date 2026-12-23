@@ -73,6 +73,20 @@ To add a page: add an entry to `PAGE_ROUTES` in `src/pages/routes.ts`, copy an e
 and change its `data-page`, add the component and register it in `src/pages/registry.tsx`. Footer links, the
 sitemap and the head tags follow automatically.
 
+## Visit counter (all sites on this domain)
+
+`public/count.js` (served at `/count.js`) counts visits with Cloudflare Web Analytics: free, no card, no cookies.
+Every site here loads it with `<script defer src="/count.js"></script>`: this site (via `scripts/site-pages.ts`) and the
+app sites from their own repos (PetPulse, Brainik, LeafPulse ×2, RideSaathi, Layerwyn, the `/sumit/` portfolio). Their
+CSPs allow `script-src https://static.cloudflareinsights.com` and `connect-src https://cloudflareinsights.com`, and
+their privacy pages mention it. Super Fit Women keeps its own Google Analytics instead.
+
+- **On/off:** `TOKEN` in `count.js`. Empty = off. It only runs on `askdevelopers.github.io`, never on local previews.
+  The token is public by design (Cloudflare puts it in the page), not a secret.
+- **Read the numbers:** Cloudflare dashboard → Analytics & Logs → Web Analytics → `askdevelopers.github.io`, then
+  filter by path (`/petpulse/`, `/layerwyn/`, …). Counts start the day the token goes live; nothing before that.
+- A new site on this domain: add the script tag, the two CSP entries and one privacy-page sentence.
+
 ## Contact form
 
 Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.

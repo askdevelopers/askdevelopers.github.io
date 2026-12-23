@@ -8,6 +8,9 @@ const SITE_NAME = BUSINESS.name;
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Shared visit counter (public/count.js), on every page. */
+const counter: HtmlTagDescriptor = { tag: 'script', attrs: { defer: true, src: '/count.js' }, injectTo: 'head' };
+
 const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({
   tag: 'meta',
   attrs: Object.fromEntries(Object.entries(attrs).map(([k, v]) => [k, escapeHtml(v)])),
@@ -45,6 +48,7 @@ export function sitePages(siteUrl: string): Plugin {
               children: JSON.stringify(organizationJsonLd(site)),
               injectTo: 'head',
             },
+            counter,
           ],
         };
       }
@@ -63,6 +67,7 @@ export function sitePages(siteUrl: string): Plugin {
         meta({ name: 'twitter:title', content: title }),
         meta({ name: 'twitter:description', content: route.description }),
         meta({ name: 'twitter:image', content: `${site}/og.svg` }),
+        counter,
       ];
       if (route.index) {
         tags.push(meta({ property: 'og:url', content: url }));

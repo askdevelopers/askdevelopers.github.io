@@ -186,8 +186,8 @@ export function PrivacyPage() {
               <h3>Service providers</h3>
               <p>
                 Companies that process data on our behalf and only under our instructions. For the website these are
-                currently GitHub Pages (hosting), Supabase (storage of contact form submissions), Resend (email delivery)
-                and Google Fonts and Fontshare (web fonts, which receive your IP address when a font loads). Depending on
+                currently GitHub Pages (hosting), Supabase (storage of contact form submissions), Resend (email delivery),
+                Cloudflare Web Analytics (visit counts) and Google Fonts and Fontshare (web fonts, which receive your IP address when a font loads). Depending on
                 the app, our apps may additionally use cloud infrastructure (such as Amazon Web Services, Google Cloud or
                 Microsoft Azure), analytics and crash reporting (such as Firebase Analytics and Firebase Crashlytics), push
                 notification services (Firebase Cloud Messaging and Apple Push Notification service), and payment
@@ -219,9 +219,14 @@ export function PrivacyPage() {
                 browser type) for security and operations.
               </p>
               <p>
-                If we add analytics or advertising measurement in future (for example Google Analytics or Google Ads
-                conversion tracking), we will update this policy and ask for your consent where the law requires it. You
-                can control cookies in your browser settings, and advertising identifiers in your device settings.
+                We count visits to our website and the app websites on this domain with Cloudflare Web Analytics. It sets
+                no cookies, stores nothing on your device and does not use your IP address or browser details to identify
+                or follow you. We see only totals: pages visited, the referring site, country, browser and device type.
+              </p>
+              <p>
+                If we add advertising measurement in future (for example Google Ads conversion tracking), we will update
+                this policy and ask for your consent where the law requires it. You can control cookies in your browser
+                settings, and advertising identifiers in your device settings.
               </p>
             </>
           ),
